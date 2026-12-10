@@ -36,6 +36,7 @@ $termin = mb_substr($clean('termin'), 0, 50);
 
 if ($jmeno === '' || $zprava === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'invalid', 422);
 if (empty($_POST['souhlas'])) out(false, 'gdpr', 422);
+if (($_FILES['priloha']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_INI_SIZE || ($_FILES['priloha']['size'] ?? 0) > MAX_FILE) out(false, 'file', 413);
 
 // 1) Cloudflare Turnstile
 $token = (string)($_POST['cf-turnstile-response'] ?? '');
