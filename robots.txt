@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /kc-private/
+Disallow: /poptavka.php
+
+Sitemap: https://kopecak.com/sitemap.xml
