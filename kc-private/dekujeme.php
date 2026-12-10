@@ -33,7 +33,8 @@ function kcThanksHtml(string $first): string {
       <a href="https://kopecak.com/" style="color:#cfcfdc;text-decoration:none;">kopecak.com</a> ·
       <a href="https://www.instagram.com/kopecak" style="color:#cfcfdc;text-decoration:none;">Instagram</a> ·
       <a href="https://www.tiktok.com/@kopecakthemaker" style="color:#cfcfdc;text-decoration:none;">TikTok</a> ·
-      <a href="https://www.youtube.com/@kopecak" style="color:#cfcfdc;text-decoration:none;">YouTube</a><br>
+      <a href="https://www.youtube.com/@kopecak" style="color:#cfcfdc;text-decoration:none;">YouTube</a> ·
+      <a href="https://soundcloud.com/kopecak" style="color:#cfcfdc;text-decoration:none;">SoundCloud</a><br>
       Tento e-mail odešel automaticky, protože jste vyplnili poptávkový formulář na kopecak.com.
     </td></tr>
   </table>
