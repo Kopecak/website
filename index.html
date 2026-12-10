@@ -343,6 +343,7 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
 .make article>div:last-child{grid-column:1/-1;margin-top:6px}
 .make p{font-size:16px}}
 .fmail{margin:14px 0 0;color:var(--mute,#9aa0ad);font-size:14px}.fmail a{color:#ff5fb8}
+.kc-thx{display:none;background:var(--bg2);border:1px solid var(--line);border-radius:26px;overflow:hidden}.kc-thx img{display:block;width:100%;height:auto}.kc-thx .in{padding:clamp(22px,3vw,34px)}.kc-thx .tag{display:block;font:800 13px Manrope,sans-serif;letter-spacing:.04em;color:var(--pink);margin-bottom:8px}.kc-thx h3{font-size:clamp(24px,2.6vw,32px);margin:0 0 16px}.kc-thx p{color:var(--soft);margin:0 0 12px}.kc-thx .cta{margin-top:22px}.kc-thx .again{background:none;border:0;color:var(--mute);font:600 14px Manrope,sans-serif;cursor:pointer;text-decoration:underline;padding:0;margin-top:18px}
 </style>
 <script>window.kcTurnstile=()=>{try{turnstile.render('#kc-ts',{sitekey:'0x4AAAAAAGpQTi_lrJJPPUkn',theme:'dark',language:'cs'})}catch(e){}};</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=kcTurnstile" async defer></script>
@@ -485,6 +486,14 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
     <div class="ok" id="ok" role="status"></div>
     <p class="fmail">Nebo rovnou na <a href="mailto:inquiries@kopecak.com">inquiries@kopecak.com</a></p>
   </form>
+  <div class="kc-thx" id="kc-thx" role="status" tabindex="-1">
+    <img src="podpis/banner.png" alt="Nápady, které můžete vzít do ruky." width="1040" height="200">
+    <div class="in"><span class="tag">POPTÁVKA DORAZILA</span><h3>Váš nápad je na cestě do dílny.</h3>
+      <p>Díky za poptávku, dorazila v pořádku. Projdu ji a ozvu se hned, jakmile to bude možné, klidně i s prvními otázkami nebo návrhem.</p>
+      <p>Potvrzení jsem vám poslal na e-mail. Kdybyste chtěli něco doplnit, třeba skicu, fotku nebo rozměry, stačí na něj odpovědět.</p>
+      <div class="cta"><a class="btn main" href="#projekty">Mezitím mrkněte na projekty →</a></div>
+      <button type="button" class="again" id="kc-again">Poslat další poptávku</button></div>
+  </div>
 </div></section>
 
 <footer>
@@ -612,10 +621,11 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValid
  const v=id=>document.getElementById(id).value;const mailto=()=>{const b=`Jméno: ${v('f-name')}\nE-mail: ${v('f-mail')}\nKusů: ${v('f-qty')}\nTermín: ${v('f-when')}\n\n${v('f-msg')}`;location.href='mailto:inquiries@kopecak.com?subject='+encodeURIComponent('Poptávka z webu: '+v('f-name'))+'&body='+encodeURIComponent(b)};
  let sent=false,code='';try{const r=await fetch('/poptavka.php',{method:'POST',body:new FormData(form)});const j=await r.json().catch(()=>({}));sent=r.ok&&j.ok===true;code=j.msg||''}catch(_){}
  const M={invalid:'Zkontrolujte prosím jméno, e-mail a zprávu. Něco z toho chybí nebo je neúplné.',gdpr:'Zaškrtněte prosím souhlas se zpracováním údajů.',captcha:'Ověření Cloudflare se nepovedlo. Počkejte na zelenou fajfku nad tlačítkem a zkuste to znovu.',limit:'Odeslali jste teď víc poptávek za sebou. Zkuste to prosím později, nebo napište přímo na inquiries@kopecak.com.'};
- if(sent){ok.textContent='Díky! Poptávka dorazila, ozvu se hned, jakmile to bude možné. Potvrzení jsem vám poslal na e-mail.';form.reset();try{window.gtag&&gtag('event','generate_lead')}catch(_){}}
+ if(sent){ok.textContent='';ok.style.display='none';form.reset();form.style.display='none';const t=document.getElementById('kc-thx');t.style.display='block';try{t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}btn.disabled=false;try{window.turnstile&&turnstile.reset('#kc-ts')}catch(_){}try{window.gtag&&gtag('event','generate_lead')}catch(_){}return}if(false){}
  else if(M[code]){ok.textContent=M[code]}
  else{ok.textContent='Odeslání se nepovedlo, otevírám váš e-mail s předvyplněnou zprávou pro inquiries@kopecak.com. Přílohu prosím přidejte přímo do e-mailu.';mailto()}
  ok.style.display='block';btn.disabled=false;try{window.turnstile&&turnstile.reset('#kc-ts')}catch(_){}});
+document.getElementById('kc-again').addEventListener('click',()=>{document.getElementById('kc-thx').style.display='none';form.style.display='';document.getElementById('f-name').focus()});
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const ck=document.getElementById('cookie');let seen=null;try{seen=localStorage.getItem('kc-consent')}catch(e){}
