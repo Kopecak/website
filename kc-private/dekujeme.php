@@ -10,7 +10,7 @@ function kcThanksHtml(string $first): string {
 <meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light">
 <title>Díky za poptávku</title></head>
 <body style="margin:0;padding:0;background:#07070b;">
-<div style="display:none;max-height:0;overflow:hidden;">Poptávka dorazila do dílny. Ozvu se do 2 pracovních dnů.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Poptávka dorazila do dílny. Ozvu se hned, jakmile to bude možné.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07070b;">
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#0d0d13;border:1px solid #24242f;border-radius:20px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
@@ -19,7 +19,7 @@ function kcThanksHtml(string $first): string {
       <p style="margin:0 0 6px 0;font-size:13px;font-weight:bold;color:#ff4fb8;letter-spacing:.04em;">POPTÁVKA DORAZILA</p>
       <h1 style="margin:0 0 18px 0;font-size:26px;line-height:1.2;color:#f3f3f8;">Váš nápad je na cestě do dílny.</h1>
       <p style="margin:0 0 14px 0;font-size:16px;line-height:1.6;color:#cfcfdc;">{$hi}</p>
-      <p style="margin:0 0 14px 0;font-size:16px;line-height:1.6;color:#cfcfdc;">díky za poptávku, dorazila v pořádku. Projdu ji a <b style="color:#f3f3f8;">ozvu se do 2 pracovních dnů</b>, klidně i s prvními otázkami nebo návrhem.</p>
+      <p style="margin:0 0 14px 0;font-size:16px;line-height:1.6;color:#cfcfdc;">díky za poptávku, dorazila v pořádku. Projdu ji a <b style="color:#f3f3f8;">ozvu se hned, jakmile to bude možné</b>, klidně i s prvními otázkami nebo návrhem.</p>
       <p style="margin:0 0 24px 0;font-size:16px;line-height:1.6;color:#cfcfdc;">Kdybyste chtěli něco doplnit, třeba skicu, fotku nebo rozměry, stačí odpovědět na tenhle e-mail.</p>
     </td></tr>
     <tr><td style="padding:0 32px 28px 32px;">
@@ -44,7 +44,7 @@ HTML;
 
 function kcThanksText(string $first): string {
     return "Zdravím,\n\n"
-         . "díky za poptávku, dorazila v pořádku. Projdu ji a ozvu se do 2 pracovních dnů.\n"
+         . "díky za poptávku, dorazila v pořádku. Projdu ji a ozvu se hned, jakmile to bude možné.\n"
          . "Kdybyste chtěli něco doplnit (skicu, fotku, rozměry), stačí odpovědět na tenhle e-mail.\n\n"
          . "Mezitím mrkněte na projekty: https://kopecak.com/#projekty\n\n"
          . "Marek Kopecký\nDesigner & Maker · kopecak – kreativní studio a dílna\nhttps://kopecak.com\n";

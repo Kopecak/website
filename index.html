@@ -612,7 +612,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValid
  const v=id=>document.getElementById(id).value;const mailto=()=>{const b=`Jméno: ${v('f-name')}\nE-mail: ${v('f-mail')}\nKusů: ${v('f-qty')}\nTermín: ${v('f-when')}\n\n${v('f-msg')}`;location.href='mailto:inquiries@kopecak.com?subject='+encodeURIComponent('Poptávka z webu: '+v('f-name'))+'&body='+encodeURIComponent(b)};
  let sent=false,code='';try{const r=await fetch('/poptavka.php',{method:'POST',body:new FormData(form)});const j=await r.json().catch(()=>({}));sent=r.ok&&j.ok===true;code=j.msg||''}catch(_){}
  const M={invalid:'Zkontrolujte prosím jméno, e-mail a zprávu. Něco z toho chybí nebo je neúplné.',gdpr:'Zaškrtněte prosím souhlas se zpracováním údajů.',captcha:'Ověření Cloudflare se nepovedlo. Počkejte na zelenou fajfku nad tlačítkem a zkuste to znovu.',limit:'Odeslali jste teď víc poptávek za sebou. Zkuste to prosím později, nebo napište přímo na inquiries@kopecak.com.'};
- if(sent){ok.textContent='Díky! Poptávka dorazila, ozvu se do 2 pracovních dnů. Potvrzení jsem vám poslal na e-mail.';form.reset();try{window.gtag&&gtag('event','generate_lead')}catch(_){}}
+ if(sent){ok.textContent='Díky! Poptávka dorazila, ozvu se hned, jakmile to bude možné. Potvrzení jsem vám poslal na e-mail.';form.reset();try{window.gtag&&gtag('event','generate_lead')}catch(_){}}
  else if(M[code]){ok.textContent=M[code]}
  else{ok.textContent='Odeslání se nepovedlo, otevírám váš e-mail s předvyplněnou zprávou pro inquiries@kopecak.com. Přílohu prosím přidejte přímo do e-mailu.';mailto()}
  ok.style.display='block';btn.disabled=false;try{window.turnstile&&turnstile.reset('#kc-ts')}catch(_){}});
