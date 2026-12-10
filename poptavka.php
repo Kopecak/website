@@ -111,13 +111,16 @@ $ok = mail(TO, $subject, $msg, $headers, '-f' . FROM);
 
 // Automatické poděkování zákazníkovi (bez kopie jeho zprávy, aby formulář nešel zneužít k rozesílání spamu)
 if ($ok) {
+    require_once __DIR__ . '/kc-private/dekujeme.php';
     $first = mb_substr(preg_replace('~[^\p{L}\p{M} \-]~u', '', explode(' ', $jmeno)[0]), 0, 40);
-    $thanks = "Ahoj" . ($first !== '' ? " $first" : '') . ",\n\n"
-            . "díky za poptávku, dorazila v pořádku. Mrknu na ni a ozvu se do 2 pracovních dnů.\n\n"
-            . "Marek Kopecký\nkopecak – kreativní studio a dílna\nhttps://kopecak.com\n";
-    $th = "From: Marek Kopecký – kopecak <" . FROM . ">\r\nReply-To: " . TO . "\r\nMIME-Version: 1.0\r\n"
-        . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\nAuto-Submitted: auto-replied";
-    @mail($email, '=?UTF-8?B?' . base64_encode('Díky za poptávku – kopecak') . '?=', chunk_split(base64_encode($thanks)), $th, '-f' . FROM);
+    $bd = 'kt' . bin2hex(random_bytes(12));
+    $th = "From: =?UTF-8?B?" . base64_encode('Marek Kopecký – kopecak') . "?= <" . FROM . ">\r\nReply-To: " . TO . "\r\nMIME-Version: 1.0\r\n"
+        . "Auto-Submitted: auto-replied\r\nContent-Type: multipart/alternative; boundary=\"$bd\"";
+    $tm = "--$bd\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode(kcThanksText($first))) . "\r\n"
+        . "--$bd\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode(kcThanksHtml($first))) . "\r\n--$bd--";
+    @mail($email, '=?UTF-8?B?' . base64_encode('Díky za poptávku – je na cestě do dílny') . '?=', $tm, $th, '-f' . FROM);
 }
 
 out($ok, $ok ? '' : 'mail', $ok ? 200 : 500);
