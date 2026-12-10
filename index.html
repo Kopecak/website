@@ -632,7 +632,9 @@ const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const ck=document.getElementById('cookie');let seen=null;try{seen=localStorage.getItem('kc-consent')}catch(e){}
 if(!seen)setTimeout(()=>ck.classList.add('show'),3000);
-const setC=v=>{try{localStorage.setItem('kc-consent',v)}catch(e){}ck.classList.remove('show')};
+const kcGA=()=>{if(window.__kcga)return;window.__kcga=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-TDYZLSQSFF');const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TDYZLSQSFF';document.head.appendChild(g)};
+if(seen==='granted')kcGA();
+const setC=v=>{try{localStorage.setItem('kc-consent',v)}catch(e){}ck.classList.remove('show');if(v==='granted')kcGA()};
 document.getElementById('c-yes').onclick=()=>setC('granted');document.getElementById('c-no').onclick=()=>setC('denied');
 
 }
