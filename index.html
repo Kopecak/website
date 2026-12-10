@@ -344,6 +344,8 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
 .make p{font-size:16px}}
 .fmail{margin:14px 0 0;color:var(--mute,#9aa0ad);font-size:14px}.fmail a{color:#ff5fb8}
 </style>
+<script>window.kcTurnstile=()=>{try{turnstile.render('#kc-ts',{sitekey:'0x4AAAAAAGpQTi_lrJJPPUkn',theme:'dark',language:'cs'})}catch(e){}};</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=kcTurnstile" async defer></script>
 </head>
 <body>
 
@@ -478,6 +480,7 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
     </div>
     <label for="f-file">Příloha (nepovinné)<input id="f-file" name="priloha" type="file"></label>
     <label class="check"><input type="checkbox" id="f-gdpr" name="souhlas" required>Souhlasím se zpracováním osobních údajů pro vyřízení poptávky.</label>
+    <div id="kc-ts" style="min-height:65px"></div>
     <button class="btn main" type="submit">Odeslat nápad</button>
     <div class="ok" id="ok" role="status"></div>
     <p class="fmail">Nebo rovnou na <a href="mailto:info@kopecak.com">info@kopecak.com</a></p>
@@ -605,12 +608,12 @@ window.renderDet=p=>{const live=P.filter(x=>!x.soon),hint=hintFor(p),i=live.inde
 
 const form=document.getElementById('form');
 const fT0=Date.now();let fTyped=0;form.addEventListener('input',()=>fTyped++);
-form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;if(form.bot.value||Date.now()-fT0<4000||fTyped<3){document.getElementById('ok').textContent='Odesláno.';document.getElementById('ok').style.display='block';return}if(((v=>(v.match(/https?:\/\//g)||[]).length)(document.getElementById('f-msg').value))>2){const o=document.getElementById('ok');o.textContent='Zpráva obsahuje moc odkazů, zkuste je prosím zkrátit.';o.style.display='block';return}const ok=document.getElementById('ok'),btn=form.querySelector('button[type=submit]');btn.disabled=true;
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;if(form.bot.value||Date.now()-fT0<4000||fTyped<3){document.getElementById('ok').textContent='Odesláno.';document.getElementById('ok').style.display='block';return}if(((v=>(v.match(/https?:\/\//g)||[]).length)(document.getElementById('f-msg').value))>2){const o=document.getElementById('ok');o.textContent='Zpráva obsahuje moc odkazů, zkuste je prosím zkrátit.';o.style.display='block';return}const ok=document.getElementById('ok'),btn=form.querySelector('button[type=submit]');{const tv=form.querySelector('[name="cf-turnstile-response"]');if(window.turnstile&&(!tv||!tv.value)){ok.textContent='Chvilku, ověřuji, že nejste robot. Zkuste to prosím za pár vteřin znovu.';ok.style.display='block';return}}btn.disabled=true;
  const v=id=>document.getElementById(id).value;const mailto=()=>{const b=`Jméno: ${v('f-name')}\nE-mail: ${v('f-mail')}\nKusů: ${v('f-qty')}\nTermín: ${v('f-when')}\n\n${v('f-msg')}`;location.href='mailto:info@kopecak.com?subject='+encodeURIComponent('Poptávka z webu: '+v('f-name'))+'&body='+encodeURIComponent(b)};
  let sent=false;try{const r=await fetch('/poptavka.php',{method:'POST',body:new FormData(form)});const j=await r.json().catch(()=>({}));sent=r.ok&&j.ok===true}catch(_){}
  if(sent){ok.textContent='Díky! Poptávka dorazila na info@kopecak.com, ozvu se co nejdřív.';form.reset();try{window.gtag&&gtag('event','generate_lead')}catch(_){}}
  else{ok.textContent='Otevírám váš e-mail s předvyplněnou zprávou pro info@kopecak.com. Přílohu prosím přidejte přímo do e-mailu.';mailto()}
- ok.style.display='block';btn.disabled=false});
+ ok.style.display='block';btn.disabled=false;try{window.turnstile&&turnstile.reset('#kc-ts')}catch(_){}});
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const ck=document.getElementById('cookie');let seen=null;try{seen=localStorage.getItem('kc-consent')}catch(e){}

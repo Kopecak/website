@@ -1,27 +1,89 @@
 <?php
-// Poptávkový formulář kopecak.com → e-mail na info@kopecak.com (s přílohou)
+// Poptávkový formulář kopecak.com → e-mail na inquiries@kopecak.com (s přílohou)
+// Ochrana: honeypot, Cloudflare Turnstile, limit odeslání z IP, filtr obsahu, log zablokovaných pokusů.
 header('Content-Type: application/json; charset=utf-8');
 
-const TO   = 'info@kopecak.com';
-const FROM = 'web@kopecak.com';          // odesílatel z vlastní domény (kvůli SPF)
-const MAX_FILE = 10 * 1024 * 1024;       // 10 MB
+const TO       = 'inquiries@kopecak.com';
+const FROM     = 'noreply@kopecak.com';      // odesílatel z vlastní domény (kvůli SPF)
+const MAX_FILE = 10 * 1024 * 1024;           // 10 MB
+const LIMIT_HOUR = 3;                        // poptávek z jedné IP za hodinu
+const LIMIT_DAY  = 10;                       // poptávek z jedné IP za den
+const DATA_DIR = __DIR__ . '/kc-private/data';
 
-function out($ok, $msg = '') { echo json_encode(['ok' => $ok, 'msg' => $msg]); exit; }
+$cfg = @include __DIR__ . '/kc-private/config.php';
+$ip  = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); out(false, 'method'); }
-if (!empty($_POST['bot'])) out(true);    // honeypot – tváříme se, že prošlo
+function out($ok, $msg = '', $code = 200) { http_response_code($code); echo json_encode(['ok' => $ok, 'msg' => $msg]); exit; }
 
-$clean = fn($k) => trim(str_replace(["\r", "\0"], '', (string)($_POST[$k] ?? '')));
-$jmeno = mb_substr($clean('jmeno'), 0, 200);
-$email = $clean('email');
+function logBlock($why, $extra = '') {
+    global $ip;
+    if (!is_dir(DATA_DIR)) @mkdir(DATA_DIR, 0750, true);
+    $line = date('c') . "\t" . $ip . "\t" . $why . "\t" . str_replace(["\n", "\r", "\t"], ' ', mb_substr($extra, 0, 200)) . "\n";
+    @file_put_contents(DATA_DIR . '/blocked.log', $line, FILE_APPEND | LOCK_EX);
+}
+// Tiché zahození: bot vidí „odesláno“, nic se ale neposílá
+function drop($why, $extra = '') { logBlock($why, $extra); out(true); }
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(false, 'method', 405);
+if (!empty($_POST['bot'])) drop('honeypot');
+
+$clean  = fn($k) => trim(str_replace(["\r", "\0"], '', (string)($_POST[$k] ?? '')));
+$jmeno  = mb_substr($clean('jmeno'), 0, 200);
+$email  = $clean('email');
 $zprava = mb_substr((string)($_POST['zprava'] ?? ''), 0, 20000);
-$kusu = mb_substr($clean('kusu'), 0, 50);
+$kusu   = mb_substr($clean('kusu'), 0, 50);
 $termin = mb_substr($clean('termin'), 0, 50);
 
-if ($jmeno === '' || $zprava === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) { http_response_code(422); out(false, 'invalid'); }
-if (empty($_POST['souhlas'])) { http_response_code(422); out(false, 'gdpr'); }
-if (preg_match_all('~https?://~i', $zprava) > 2) { http_response_code(422); out(false, 'links'); }
+if ($jmeno === '' || $zprava === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'invalid', 422);
+if (empty($_POST['souhlas'])) out(false, 'gdpr', 422);
 
+// 1) Cloudflare Turnstile
+$token = (string)($_POST['cf-turnstile-response'] ?? '');
+if ($token === '' || empty($cfg['turnstile_secret'])) { logBlock('turnstile-missing', $jmeno); out(false, 'captcha', 403); }
+$ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+curl_setopt_array($ch, [
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => http_build_query(['secret' => $cfg['turnstile_secret'], 'response' => $token, 'remoteip' => $ip]),
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 8,
+]);
+$res = json_decode((string)curl_exec($ch), true);
+curl_close($ch);
+if (empty($res['success'])) { logBlock('turnstile-fail', implode(',', $res['error-codes'] ?? ['no-response'])); out(false, 'captcha', 403); }
+
+// 2) Limit odeslání z jedné IP
+if (!is_dir(DATA_DIR)) @mkdir(DATA_DIR, 0750, true);
+$rlFile = DATA_DIR . '/ratelimit.json';
+$fh = @fopen($rlFile, 'c+');
+if ($fh && flock($fh, LOCK_EX)) {
+    $now = time();
+    $all = json_decode(stream_get_contents($fh) ?: '{}', true) ?: [];
+    foreach ($all as $k => $times) {                         // úklid záznamů starších než den
+        $all[$k] = array_values(array_filter($times, fn($t) => $t > $now - 86400));
+        if (!$all[$k]) unset($all[$k]);
+    }
+    $key  = hash('sha256', $ip);                              // IP neukládáme v čitelné podobě
+    $mine = $all[$key] ?? [];
+    $hour = count(array_filter($mine, fn($t) => $t > $now - 3600));
+    if ($hour >= LIMIT_HOUR || count($mine) >= LIMIT_DAY) {
+        flock($fh, LOCK_UN); fclose($fh);
+        logBlock('rate-limit', $jmeno);
+        out(false, 'limit', 429);
+    }
+    $all[$key][] = $now;
+    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($all));
+    flock($fh, LOCK_UN); fclose($fh);
+}
+
+// 3) Filtr obsahu (tiché zahození)
+$all_text = "$jmeno $zprava";
+if (preg_match('~\p{Cyrillic}|\p{Han}|\p{Hiragana}|\p{Katakana}|\p{Hangul}~u', $all_text)) drop('script', $jmeno);
+if (preg_match('~https?://|www\.~i', $jmeno)) drop('link-in-name', $jmeno);
+if (preg_match_all('~https?://~i', $zprava) > 2) drop('many-links', $jmeno);
+if (preg_match('~https?://~i', $zprava) && mb_strlen(trim(preg_replace('~https?://\S+~i', '', $zprava))) < 20) drop('link-only', $jmeno);
+if (preg_match('~\b(casino|crypto|bitcoin|forex|viagra|cialis|backlinks?|seo (services?|agency|ranking)|escort|loan offer)\b~iu', $all_text)) drop('spam-words', $jmeno);
+
+// Odeslání
 $jmeno = str_replace("\n", ' ', $jmeno);
 $body = "Nová poptávka z kopecak.com\n\n"
       . "Jméno: $jmeno\nE-mail: $email\nKusů: $kusu\nTermín: $termin\n\n"
@@ -46,5 +108,4 @@ if ($f && $f['error'] === UPLOAD_ERR_OK && $f['size'] > 0 && $f['size'] <= MAX_F
 }
 
 $ok = mail(TO, $subject, $msg, $headers, '-f' . FROM);
-if (!$ok) http_response_code(500);
-out($ok, $ok ? '' : 'mail');
+out($ok, $ok ? '' : 'mail', $ok ? 200 : 500);
