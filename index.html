@@ -52,7 +52,7 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:14px max(4vw,16px);transition:background .3s}
-nav.solid{background:#07070bdd;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.solid{background:#07070bf2;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px Unbounded,sans-serif;letter-spacing:-.03em}
 .brand svg{width:34px;height:28px}
 .links{display:flex;gap:26px;margin-left:auto}
@@ -199,7 +199,7 @@ footer{padding:40px max(4vw,16px) 0;border-top:1px solid var(--line);overflow:hi
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .giant{font:800 clamp(64px,21vw,340px)/.8 Unbounded,sans-serif;letter-spacing:-.06em;margin:40px 0 -.08em;text-align:center}
 
-.cookie{position:fixed;left:16px;bottom:16px;z-index:30;max-width:380px;margin-right:16px;background:#12121aee;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:none;gap:12px;font-size:14px;color:var(--soft)}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:30;max-width:380px;margin-right:16px;background:#12121afa;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:none;gap:12px;font-size:14px;color:var(--soft)}
 .cookie.show{display:grid}
 .cookie div{display:flex;gap:10px;flex-wrap:wrap}
 .cookie .btn{min-height:44px;padding:0 18px;font-size:14px}
@@ -321,7 +321,7 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
 .catx:hover .cx-go i{background:var(--ac);border-color:var(--ac);color:#0a0a0f;transform:rotate(-35deg)}
 @media(hover:none){.cx-go span{opacity:1;transform:none}.cx-names span{animation-play-state:running}.cx-glow{opacity:.7}}
 @media(max-width:560px){.catx{grid-template-columns:1fr;padding:24px 22px 70px}.cx-fan{height:130px;order:-1;margin-top:18px}.cx-txt{padding-top:0}}
-.censor{position:absolute;pointer-events:none;border-radius:50%;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);z-index:2}.gal.ph a{position:relative}.gcap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-size:12px;line-height:1.35;color:#fff;background:linear-gradient(transparent,#000b)}.gal.ph a:only-child{grid-column:span 2;aspect-ratio:4/3}
+.censor{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#6a4a9e 0,#6a4a9e 58%,rgba(106,74,158,0) 80%);filter:blur(3px);transform:scale(1.25);z-index:2}.gal.ph a{position:relative}.gcap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-size:12px;line-height:1.35;color:#fff;background:linear-gradient(transparent,#000b)}.gal.ph a:only-child{grid-column:span 2;aspect-ratio:4/3}
 @media(max-width:900px){#funkcni .det{display:flex;flex-direction:column;align-items:stretch;gap:0}#funkcni .fn-steps{width:100%}#fn-stage .hint{font-size:10px;white-space:nowrap}#funkcni .det>div:not(.dstage){display:contents}
 #funkcni .det .label{order:1}#funkcni .fn-h{order:2}#fn-stage{order:3;margin:6px 0 22px;width:100%}#funkcni .det .lead,#funkcni .fn-steps,#funkcni .det .meta,#funkcni .det .cta{order:4}}
 @media(max-width:820px){#omne .me{display:flex;flex-direction:column;align-items:stretch;gap:0}#omne .me>div{display:contents}
@@ -566,7 +566,7 @@ const P=[
  {s:'plynovka',n:'Plynová maska',c:'sochy',cat:'Socha 3 × 3 m · spolupráce s Martinem Kocourkem',src:'mg/gasmask.json',mat:'bronze',anim:'steam',yaw:-1.5,pitch:.06,d:'Obří plynová maska 3 × 3 m na barelech. Klikněte a vypustí páru.',story:'Spolupráce se sochařem Martinem Kocourkem, který mě oslovil s nápadem. Maska je složená ze šesti velkoformátových dílů, které do sebe přesně zapadnou. Byla součástí festivalu Landscape 2026 v Hradci Králové a vystavená je tam dodnes.'},
  {s:'barelman',censor:[0.0,0.935,0.07,.12],n:'Barelman',c:'sochy',cat:'Socha 2 m · výstava SOURCES 2026 · Martin Zet',src:'mg/barelman.json',mat:'rainbow',anim:'melt',yaw:.3,d:'Dvoumetrová socha podle 3D skenu těla Martina Zeta, složená ze tří dílů, takže se dá snadno převézt i přenést. Velká socha nemusí být jeden obří kus, který se nevejde do dveří. Klikněte a rozteče se.',story:'Socha pro výstavu SOURCES 2026 v Knihovně ČVUT v Praze. Postava má přesně objem jednoho barelu ropy, 158,987 litru. Proto ta duhová skvrna na povrchu, jako olej na hladině, a proto se po kliknutí rozteče do kaluže.'},
   {s:'hamy',gal:[{s:'img/hamy-sensu.jpg',pos:'50% 55%',cap:'V SENSU Modern Asian Cafe'},{s:'img/hamy-relief.jpg',pos:'50% 60%',cap:'Reliéf v SENSU Modern Asian Cafe'}],mat:'plaster',n:'Hamy',c:'sochy',cat:'Obří socha 1 × 1 m',src:'mg/hamy.json',yaw:.5,d:'Obří socha metr na metr podle návrhu ilustrátorky.',story:'Socha metr na metr podle návrhu ilustrátorky a umělkyně Hamy. Její kresbu jsem převedl do 3D a vytiskl v obřím měřítku.',link:'https://www.instagram.com/whoshamy/',linkt:'Hamy na Instagramu'},
- {s:'torso',n:'Torzo',c:'sochy',cat:'Spolupráce · Mercedes-Benz Fashion Week',src:'mg/torso.json',yaw:.3,d:'Torza pro Mercedes-Benz Fashion Week.',story:'Pro Mercedes-Benz Fashion Week jsem vyrobil sérii 24 torz.'},
+ {s:'torso',n:'Torzo',c:'sochy',cat:'Spolupráce · Mercedes-Benz Fashion Week',src:'mg/torso.json',yaw:.3,d:'Obří torzo pro Mercedes-Benz Fashion Week.',story:'Pro Mercedes-Benz Fashion Week jsem vyrobil obří torzo, vytištěné po dílech a složené dohromady.'},
  {s:'dobermani',gal:[{s:'vid/dobermani-hotovi.mp4',poster:'vid/dobermani-hotovi.jpg',cap:'Hotoví dobrmani po nalakování'},{s:'vid/dobermani-tisk.mp4',poster:'vid/dobermani-tisk.jpg',cap:'Přímo z tiskárny, ještě v barvě filamentu'}],n:'Dobermani',c:'sochy',cat:'Zakázka · 3 obří sochy',src:'mg/dobermani.json',yaw:.3,pitch:.1,d:'Tři obří sochy dobrmanů, každý v jiné póze.',story:'Tři obří sochy psů na zakázku.'},
  {s:'macan',gal:[{s:'vid/macan-akce.mp4',poster:'vid/macan-akce.jpg',cap:'Porsche × The Mag, vedle skutečného Macanu'},{s:'vid/macan-spin.mp4',poster:'vid/macan-spin.jpg',cap:'Kidův digitální model'},{s:'img/macan-kido.jpg',pos:'45% 50%',cap:'Clay model na podstavci Kido'}],n:'Macan clay model',c:'produkty',cat:'Spolupráce s 3D artistou Kido',src:'mg/macan-col.json',yaw:.7,pitch:.2,d:'Clay model Porsche Macan podle digitálního modelu 3D artisty Ondřeje alias Kida.',story:'Spolupráce s 3D artistou Ondřejem, známým jako Kido. Ondřej žije v digitálu: auta a tvary, které vznikají jen na obrazovce v dokonalém světle renderu. Jenže automobilový design se odjakživa nejdřív ověřuje v hlíně. Clay model je chvíle, kdy se tvar poprvé postaví do skutečného světla a ukáže, jestli linie opravdu fungují. Kidův model Porsche Macan jsem připravil pro tisk a vytiskl jako clay model v hliněném odstínu, aby si zachoval čistotu designérské studie. Hotový kus jsme vystavili na akci Porsche × The Mag, kde stál na podstavci hned vedle skutečného Macanu. Tohle mě na spolupracích s 3D artisty baví nejvíc: vzít něco, co existovalo jen v pixelech, a dát tomu váhu, kterou můžete obejít dokola.',link:'https://www.instagram.com/kido_hq/',linkt:'Kido na Instagramu'}
 ];
@@ -833,7 +833,7 @@ function mount(host,kind,opt={}){
  const io=new IntersectionObserver(es=>{const was=o.vis;o.vis=es[0].isIntersecting;if(o.vis&&!was)requestAnimationFrame(frame)},{rootMargin:'100px'});io.observe(host);
  requestAnimationFrame(frame);
  if(still)cv.addEventListener('pointerdown',()=>requestAnimationFrame(frame));
- return {cv,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();moveTarget.removeEventListener('pointermove',onMove);try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}}};
+ return {cv,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();moveTarget.removeEventListener('pointermove',onMove);setTimeout(()=>{try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}},700)}};
 }
 window.KMount=mount;
 /* snímek ikonky (pro předrenderované náhledy) */
@@ -894,7 +894,7 @@ window.createMoonshot=(host,opt={})=>{
  let alive=true;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!opt.preserve});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,opt.mini?1.5:2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
- const cv=renderer.domElement;cv.classList.add('gl');renderer.setClearColor(0x000000,0);host.prepend(cv);let shown=0;
+ const cv=renderer.domElement;cv.classList.add('gl');cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.style.visibility='hidden'});renderer.setClearColor(0x000000,0);host.prepend(cv);let shown=0;
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,50);
  const pm=new THREE.PMREMGenerator(renderer);const envT=pm.fromScene(new RoomEnvironment(),.035).texture;scene.environment=envT;pm.dispose();
  scene.add(new THREE.HemisphereLight(0xffffff,0x221a2a,.35));
@@ -955,7 +955,7 @@ window.createMoonshot=(host,opt={})=>{
  const io=new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)requestAnimationFrame(loop)});io.observe(host);
  requestAnimationFrame(loop);if(still)cv.addEventListener('pointerdown',()=>requestAnimationFrame(loop));
  return {cv,ready,setMat,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);if(opt.mats)opt.mats.removeEventListener('click',onMat);
-  scene.traverse(o=>{if(o.isMesh&&o.geometry&&!/rocket|plate|cloud/.test(o.geometry.uuid))o.material.dispose?.()});envT.dispose();renderer.dispose();renderer.forceContextLoss()}};
+  setTimeout(()=>{scene.traverse(o=>{if(o.isMesh&&o.geometry&&!/rocket|plate|cloud/.test(o.geometry.uuid))o.material.dispose?.()});envT.dispose();renderer.dispose();renderer.forceContextLoss()},700)}};
 };
 /* obecný prohlížeč modelu z STL (chrom, tah = otočení, kurzor = světlo) */
 const cache={};
@@ -1044,7 +1044,7 @@ window.createModel=(host,opt={})=>{
  let alive=true;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!opt.preserve,logarithmicDepthBuffer:opt.anim==="torch"||!!opt.fire});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,opt.mini?1.5:2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
- const cv=renderer.domElement;cv.classList.add('gl');renderer.setClearColor(0x000000,0);host.prepend(cv);let shown=0;
+ const cv=renderer.domElement;cv.classList.add('gl');cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.style.visibility='hidden'});renderer.setClearColor(0x000000,0);host.prepend(cv);let shown=0;
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,60);
  const pm=new THREE.PMREMGenerator(renderer);const envT=pm.fromScene(new RoomEnvironment(),.035).texture;scene.environment=envT;pm.dispose();
  scene.add(new THREE.HemisphereLight(0xffffff,0x221a2a,.35));
@@ -1353,7 +1353,7 @@ totalEmissiveRadiance=c*(.6+1.6*heat)*uK+vec3(.85,.95,1.)*bz*4.;}`)};fm.needsUpd
   renderer.render(scene,cam);if(!shown){shown=1;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('on')))}if(vis&&!(still&&!drag&&!busy))requestAnimationFrame(loop)};
  const io=new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)requestAnimationFrame(loop)});io.observe(host);
  requestAnimationFrame(loop);if(still)cv.addEventListener('pointerdown',()=>requestAnimationFrame(loop));
- return {cv,ready,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);for(const m of mats)m.dispose();Object.values(parts).forEach(p=>p.dispose?.());envT.dispose();renderer.dispose();renderer.forceContextLoss()}};
+ return {cv,ready,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);setTimeout(()=>{for(const m of mats)m.dispose();Object.values(parts).forEach(p=>p.dispose?.());envT.dispose();renderer.dispose();renderer.forceContextLoss()},700)}};
 };
 window.ModelSnap=(src,o={})=>new Promise(res=>{const h=document.createElement('div');h.style.cssText='position:fixed;left:0;top:0;width:600px;height:600px;z-index:-1';document.body.append(h);
  const c=window.createModel(h,{src,preserve:true,mini:true,...o});c.ready.then(()=>{let n=0;const go=()=>{if(++n<(o.wait||5))return requestAnimationFrame(go);const u=c.cv.toDataURL('image/png');c.destroy();h.remove();res(u)};requestAnimationFrame(go)})});
