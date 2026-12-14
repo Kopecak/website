@@ -574,7 +574,7 @@ const COL={
  masky:{t:'Custom věci na míru',lead:'Přesná míra pro nositele. Masky, helmy, chokery, podprsenky i brnění vymodelované přímo na tělo a styl člověka, který je bude nosit.',hero:'maska',items:['maska','helma','phantom','playboy','brneni'],sub:'tobias'},
  svetlo:{t:'Special',lead:'Svítící, hrající i funkční věci, které nejdou zařadit jinam. Světlo, zvuk, elektronika a chytrá mechanika přímo v objektu.',hero:'torch',items:['torch','korzet','portal','hogofogo','artichok','concrete','benycristo'],sub:'tobias'},
  tobias:{t:'Tobias Equipment',link:'https://www.instagram.com/tobias.equipment/',label:'Spolupráce',lead:'Dlouhodobá spolupráce s Tobiasem. Společně stavíme kusy na míru pro hudebníky, sportovce i módní přehlídky: helmy na nástup, outfity pro focení, brnění na molo i scénické objekty na koncerty. Každý kus vzniká přesně na nositele a na jednu konkrétní chvíli, kdy musí zazářit.',hero:'brneni',items:['portal','korzet','brneni','playboy','helma','benycristo']},
- sochy:{t:'Velké sochy',lead:'Velké sochy a objekty, které oživí prázdný nebo nudný interiér. Model vymyslíme spolu a já ho vytisknu v obřím měřítku po dílech, které se dají snadno převézt a přesně do sebe zapadnou.',hero:'barelman',items:['barelman','plynovka','hamy','grilz','linkup','flares']}
+ sochy:{t:'Velké sochy',lead:'Velké sochy a objekty, které oživí prázdný nebo nudný interiér. Model vymyslíme spolu a já ho vytisknu v obřím měřítku po dílech, které se dají snadno převézt a přesně do sebe zapadnou.',hero:'barelman',items:['barelman','plynovka','hamy','torso','grilz','linkup','flares']}
 };
 window.KCOL=COL;
 window.KPROJ=P;
@@ -833,7 +833,7 @@ function mount(host,kind,opt={}){
  const io=new IntersectionObserver(es=>{const was=o.vis;o.vis=es[0].isIntersecting;if(o.vis&&!was)requestAnimationFrame(frame)},{rootMargin:'100px'});io.observe(host);
  requestAnimationFrame(frame);
  if(still)cv.addEventListener('pointerdown',()=>requestAnimationFrame(frame));
- return {cv,destroy(){alive=false;io.disconnect();ro.disconnect();moveTarget.removeEventListener('pointermove',onMove);try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}cv.remove()}};
+ return {cv,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();moveTarget.removeEventListener('pointermove',onMove);try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}}};
 }
 window.KMount=mount;
 /* snímek ikonky (pro předrenderované náhledy) */
@@ -954,8 +954,8 @@ window.createMoonshot=(host,opt={})=>{
   renderer.render(scene,cam);if(!shown){shown=1;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('on')))}if(vis&&!(still&&fly<0&&!drag))requestAnimationFrame(loop)};
  const io=new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)requestAnimationFrame(loop)});io.observe(host);
  requestAnimationFrame(loop);if(still)cv.addEventListener('pointerdown',()=>requestAnimationFrame(loop));
- return {cv,ready,setMat,destroy(){alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);if(opt.mats)opt.mats.removeEventListener('click',onMat);
-  scene.traverse(o=>{if(o.isMesh&&o.geometry&&!/rocket|plate|cloud/.test(o.geometry.uuid))o.material.dispose?.()});envT.dispose();renderer.dispose();renderer.forceContextLoss();cv.remove()}};
+ return {cv,ready,setMat,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);if(opt.mats)opt.mats.removeEventListener('click',onMat);
+  scene.traverse(o=>{if(o.isMesh&&o.geometry&&!/rocket|plate|cloud/.test(o.geometry.uuid))o.material.dispose?.()});envT.dispose();renderer.dispose();renderer.forceContextLoss()}};
 };
 /* obecný prohlížeč modelu z STL (chrom, tah = otočení, kurzor = světlo) */
 const cache={};
@@ -1353,7 +1353,7 @@ totalEmissiveRadiance=c*(.6+1.6*heat)*uK+vec3(.85,.95,1.)*bz*4.;}`)};fm.needsUpd
   renderer.render(scene,cam);if(!shown){shown=1;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('on')))}if(vis&&!(still&&!drag&&!busy))requestAnimationFrame(loop)};
  const io=new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)requestAnimationFrame(loop)});io.observe(host);
  requestAnimationFrame(loop);if(still)cv.addEventListener('pointerdown',()=>requestAnimationFrame(loop));
- return {cv,ready,destroy(){alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);for(const m of mats)m.dispose();Object.values(parts).forEach(p=>p.dispose?.());envT.dispose();renderer.dispose();renderer.forceContextLoss();cv.remove()}};
+ return {cv,ready,destroy(){cv.style.display='none';cv.remove();alive=false;io.disconnect();ro.disconnect();removeEventListener('pointermove',onMove);for(const m of mats)m.dispose();Object.values(parts).forEach(p=>p.dispose?.());envT.dispose();renderer.dispose();renderer.forceContextLoss()}};
 };
 window.ModelSnap=(src,o={})=>new Promise(res=>{const h=document.createElement('div');h.style.cssText='position:fixed;left:0;top:0;width:600px;height:600px;z-index:-1';document.body.append(h);
  const c=window.createModel(h,{src,preserve:true,mini:true,...o});c.ready.then(()=>{let n=0;const go=()=>{if(++n<(o.wait||5))return requestAnimationFrame(go);const u=c.cv.toDataURL('image/png');c.destroy();h.remove();res(u)};requestAnimationFrame(go)})});
