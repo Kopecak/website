@@ -85,7 +85,7 @@ const page=(k,view,i,body,meta)=>{const u=url(k,i),o=1-i;let t=tpl[i];
  t=t.replace('</head>',()=>old+css1+'</head>');
  t=t.replace(/href="#([\w-]+)"/g,(m,a)=>maps[i][a]?`href="${maps[i][a]}"`:a==='jazyk'?`href="${url(k,o)}" hreflang="${LANGS[o]}" lang="${LANGS[o]}" aria-label="${i?'Česky':'English'}"`:k!=='home'&&['vyrobim','dilna','omne'].includes(a)?`href="${HOME[i]}#${a}"`:m);
  if(k!=='home')t=t.replace('class="brand" href="#top"',`class="brand" href="${HOME[i]}"`).replace(/class="btn ghost" href="#top"/g,`class="btn ghost" href="${HOME[i]}"`);
- if(i)t=t.replace(/(class="lang"[^>]*>)EN</,'$1CZ<');
+ if(i)t=rep(t,'<b>EN</b></a>','<b>CZ</b></a>');
  const cur=k==='projekty'||PROJ[k]?'nav-work':COLS[k]?'nav-'+k:null;if(cur)t=t.replace(`id="${cur}"`,`id="${cur}" aria-current="page"`);
  if(/@@/.test(t))die('nezpracovaná značka v '+u);
  out[(u.slice(1)||'')+'index.html']=t;pages.push({k,i,u,img:meta?.img})};

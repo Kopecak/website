@@ -312,9 +312,13 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
  .burger{width:40px;height:40px;margin-left:6px;flex:none}
 }
 @media(max-width:360px){nav .brand span{display:none}}
-.lang{text-decoration:none;font:500 13px "JetBrains Mono",monospace;color:var(--soft);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px}.lang:hover{color:#fff;border-color:var(--mute)}
-@media(max-width:900px){.lang{margin-left:auto}nav .lang+.btn{margin-left:0}nav{gap:12px}}@media(max-width:820px){.lang{min-width:40px;min-height:40px}}
-@media(max-width:480px){nav{gap:8px}nav .brand{gap:7px;font-size:17px}nav .brand svg{width:30px}.lang{min-width:38px}nav .btn{padding:0 14px}nav .burger{margin-left:0}}@media(max-width:365px){nav .brand span{display:none}}
+/* prepinac jazyka: chromovy prstenec, pri najeti se vylije chromem */
+.lang{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px 0 13px;border:2px solid transparent;border-radius:999px;background:linear-gradient(#101018,#101018) padding-box,var(--chrome) 0 0/200% 100% border-box;animation:langs 9s linear infinite;box-shadow:0 0 18px #ff4fb84d,0 0 26px #3d8bff33;color:#fff;transition:transform .2s,box-shadow .2s}
+@keyframes langs{to{background-position:0 0,-200% 0}}
+.lang b{font:700 14px/1 Unbounded,sans-serif;letter-spacing:-.01em}.lang svg{width:18px;height:18px;flex:none}
+.lang:hover,.lang:focus-visible{transform:translateY(-2px);background:var(--chrome) 0 0/200% 100% border-box;color:#0a0a10;box-shadow:0 0 24px #ff4fb880,0 0 34px #3d8bff66}.lang:hover svg,.lang:focus-visible svg{stroke:#0a0a10}
+@media(max-width:900px){.lang{margin-left:auto}nav .lang+.btn{margin-left:0}nav{gap:12px}}@media(max-width:820px){.lang{min-height:40px}}
+@media(max-width:480px){nav{gap:8px}nav .brand{gap:7px;font-size:17px}nav .brand svg{width:30px}.lang{padding:0 11px}.lang svg{display:none}.lang b{font-size:13px}nav .btn{padding:0 13px}nav .burger{margin-left:0}}@media(max-width:379px){nav .brand span{display:none}.lang svg{display:block}}
 @media(min-width:901px) and (max-width:1060px){nav .brand span{display:none}}
 @media(min-width:901px) and (max-width:1180px){nav{gap:14px}.links{gap:15px}.links a{font-size:14px;white-space:nowrap}}
 @media(max-width:820px){.make article{grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:22px 0;align-items:center}

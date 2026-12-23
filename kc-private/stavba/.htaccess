@@ -1,0 +1,4 @@
+Require all denied
+Deny from all
+RewriteEngine On
+RewriteRule .* - [F,L]
