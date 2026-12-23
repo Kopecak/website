@@ -5,6 +5,13 @@
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
 import {PROJ,COLS,LIST} from './projekty.mjs';import {HTML,JS} from './preklad.mjs';
 const DIR=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(DIR,'../..'),SITE='https://kopecak.com';
+// Jazyky v přepínači (pořadí = pořadí v nabídce)
+const JAZYKY=[
+ {kod:'cs',zkratka:'CZ',nazev:'Čeština',popis:'Jazyk',vlajka:'<path fill="#fff" d="M0 0h24v12H0z"/><path fill="#d7141a" d="M0 12h24v12H0z"/><path fill="#11457e" d="M0 0l13 12L0 24z"/>'},
+ {kod:'en',zkratka:'EN',nazev:'English',popis:'Language',vlajka:'<path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#c8102e" stroke-width="2" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#c8102e" stroke-width="4.6" d="M12 0v24M0 12h24"/>'}
+];
+const vlajka=j=>`<svg class="flag" viewBox="0 0 24 24" aria-hidden="true">${j.vlajka}</svg>`;
+const prepinac=(k,i)=>{const j=JAZYKY[i];return `<details class="lang"><summary aria-label="${j.popis}: ${j.nazev}">${vlajka(j)}<span class="lname">${j.popis}</span><span class="lcode">${j.zkratka}</span><svg class="chev" viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4 4 4-4"/></svg></summary><div class="lmenu">${JAZYKY.map((x,n)=>`<a href="${url(k,n)}" hreflang="${x.kod}" lang="${x.kod}"${n===i?' aria-current="true"':''}>${vlajka(x)}${x.nazev}</a>`).join('')}</div></details>`};
 const die=m=>{console.error('CHYBA: '+m);process.exit(1)};
 const SRC=fs.readFileSync(DIR+'/zdroj.html','utf8');
 const LANGS=['cs','en'],HOME=['/','/en/'];
@@ -83,9 +90,9 @@ const page=(k,view,i,body,meta)=>{const u=url(k,i),o=1-i;let t=tpl[i];
  // staré odkazy typu kopecak.com/#projekt-moonshot
  const old=k==='home'?`<script>{const m=${JSON.stringify({...maps[i],prace:maps[i].projekty,'projekt-phantom':maps[i].projekty,'projekt-smack':maps[i].projekty})},u=m[location.hash.slice(1)];if(u)location.replace(u)}</script>\n`:'';
  t=t.replace('</head>',()=>old+css1+'</head>');
- t=t.replace(/href="#([\w-]+)"/g,(m,a)=>maps[i][a]?`href="${maps[i][a]}"`:a==='jazyk'?`href="${url(k,o)}" hreflang="${LANGS[o]}" lang="${LANGS[o]}" aria-label="${i?'Česky':'English'}"`:k!=='home'&&['vyrobim','dilna','omne'].includes(a)?`href="${HOME[i]}#${a}"`:m);
+ t=t.replace(/href="#([\w-]+)"/g,(m,a)=>maps[i][a]?`href="${maps[i][a]}"`:k!=='home'&&['vyrobim','dilna','omne'].includes(a)?`href="${HOME[i]}#${a}"`:m);
  if(k!=='home')t=t.replace('class="brand" href="#top"',`class="brand" href="${HOME[i]}"`).replace(/class="btn ghost" href="#top"/g,`class="btn ghost" href="${HOME[i]}"`);
- if(i)t=rep(t,'<b>EN</b></a>','<b>CZ</b></a>');
+ t=rep(t,'<div data-jazyky></div>',prepinac(k,i));
  const cur=k==='projekty'||PROJ[k]?'nav-work':COLS[k]?'nav-'+k:null;if(cur)t=t.replace(`id="${cur}"`,`id="${cur}" aria-current="page"`);
  if(/@@/.test(t))die('nezpracovaná značka v '+u);
  out[(u.slice(1)||'')+'index.html']=t;pages.push({k,i,u,img:meta?.img})};
@@ -101,7 +108,7 @@ for(const i of[0,1]){const g=sandbox[i],data=i?enP:P;
  for(const p of data){g.renderDet(p);const m=PROJ[p.s],img=firstImg(p);page(p.s,'v-det',i,fill(main(tpl[i],'det-view'),'det',g.els.det.innerHTML),{key:'projekt-'+p.s,t:m.t[i],m:m.m[i],img,ld:[{'@type':'CreativeWork',name:p.n,headline:m.t[i],description:m.m[i],url:SITE+url(p.s,i),inLanguage:LANGS[i],...(img?{image:SITE+'/'+img}:{}),provider:ORG},crumbs(i,[listName[i],'projekty'],[p.n,p.s])]})}
 }
 // kontrola: v angličtině nesmí zůstat čeština (vlastní jména jsou povolená)
-const OK=/Kopecký|Matouš|Lukáš|Prudík|Malý|Láska|Zetová|Ondřej|Enžl|Flaresák|Česky/g;
+const OK=/Kopecký|Matouš|Lukáš|Prudík|Malý|Láska|Zetová|Ondřej|Enžl|Flaresák|Čeština/g;
 for(const f in out)if(f.startsWith('en/')||f==='assets/app.en.js'){const s=out[f].replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g,'').replace(OK,'');const m=s.match(/.{0,50}[ěščřžýáíéúůťďň].{0,50}/i);if(m)die(`nepřeloženo v ${f}: ${m[0]}`)}
 const day=new Date().toISOString().slice(0,10);
 out['sitemap.xml']=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`+pages.map(p=>`<url><loc>${SITE+p.u}</loc><lastmod>${day}</lastmod><xhtml:link rel="alternate" hreflang="cs" href="${SITE+url(p.k,0)}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE+url(p.k,1)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE+url(p.k,1)}"/></url>`).join('\n')+'\n</urlset>\n';

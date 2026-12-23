@@ -337,13 +337,23 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
  .burger{width:40px;height:40px;margin-left:6px;flex:none}
 }
 @media(max-width:360px){nav .brand span{display:none}}
-/* prepinac jazyka: chromovy prstenec, pri najeti se vylije chromem */
-.lang{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px 0 13px;border:2px solid transparent;border-radius:999px;background:linear-gradient(#101018,#101018) padding-box,var(--chrome) 0 0/200% 100% border-box;animation:langs 9s linear infinite;box-shadow:0 0 18px #ff4fb84d,0 0 26px #3d8bff33;color:#fff;transition:transform .2s,box-shadow .2s}
+/* prepinac jazyka: chromovy prstenec s vlajkou, po kliknuti nabidka; seznam jazyku je v postav.mjs */
+.lang{position:relative;flex:none}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 9px;border:2px solid transparent;border-radius:999px;background:linear-gradient(#101018,#101018) padding-box,var(--chrome) 0 0/200% 100% border-box;animation:langs 9s linear infinite;box-shadow:0 0 18px #ff4fb84d,0 0 26px #3d8bff33;color:#fff;font:700 13px/1 Unbounded,sans-serif;letter-spacing:-.01em;transition:transform .2s,box-shadow .2s;user-select:none}
+.lang summary::-webkit-details-marker{display:none}
 @keyframes langs{to{background-position:0 0,-200% 0}}
-.lang b{font:700 14px/1 Unbounded,sans-serif;letter-spacing:-.01em}.lang svg{width:18px;height:18px;flex:none}
-.lang:hover,.lang:focus-visible{transform:translateY(-2px);background:var(--chrome) 0 0/200% 100% border-box;color:#0a0a10;box-shadow:0 0 24px #ff4fb880,0 0 34px #3d8bff66}.lang:hover svg,.lang:focus-visible svg{stroke:#0a0a10}
-@media(max-width:900px){.lang{margin-left:auto}nav .lang+.btn{margin-left:0}nav{gap:12px}}@media(max-width:820px){.lang{min-height:40px}}
-@media(max-width:480px){nav{gap:8px}nav .brand{gap:7px;font-size:17px}nav .brand svg{width:30px}.lang{padding:0 11px}.lang svg{display:none}.lang b{font-size:13px}nav .btn{padding:0 13px}nav .burger{margin-left:0}}@media(max-width:379px){nav .brand span{display:none}.lang svg{display:block}}
+.lang summary:hover,.lang[open] summary{transform:translateY(-1px);box-shadow:0 0 24px #ff4fb880,0 0 34px #3d8bff66}
+.lang summary:focus-visible,.lmenu a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.flag{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #ffffff40}
+.lang .chev{width:10px;height:7px;flex:none;transition:transform .25s}.lang[open] .chev{transform:rotate(180deg)}
+.lang .lcode{display:none}
+.lmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:210px;padding:8px;border:1px solid transparent;border-radius:22px;background:linear-gradient(#0d0d13,#0d0d13) padding-box,linear-gradient(120deg,#ff4fb8,#3d8bff) border-box;box-shadow:0 20px 60px rgba(0,0,0,.7);animation:lopen .18s ease-out}
+@keyframes lopen{from{opacity:0;transform:translateY(-6px)}}
+.lmenu a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:15px;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px}
+.lmenu a:hover{background:#ffffff12;color:#fff}.lmenu a[aria-current]{color:#fff}.lmenu a[aria-current]::after{content:"✓";margin-left:auto;color:var(--pink)}
+@media(max-width:1300px){.lang .lname{display:none}.lang .lcode{display:inline}}
+@media(max-width:900px){.lang{margin-left:auto}nav .lang+.btn{margin-left:0}nav{gap:12px}}@media(max-width:820px){.lang summary{min-height:40px}}
+@media(max-width:480px){nav{gap:8px}nav .brand{gap:6px;font-size:16px}.lmenu{right:-64px}nav .brand svg{width:30px}.lang summary{padding:0 9px 0 6px;gap:6px}.lang .lcode{display:none}nav .btn.main{padding:0 12px}nav .burger{margin-left:0}}@media(max-width:379px){nav .brand span{display:none}.lang .lcode{display:inline}}
 @media(min-width:901px) and (max-width:1060px){nav .brand span{display:none}}
 @media(min-width:901px) and (max-width:1180px){nav{gap:14px}.links{gap:15px}.links a{font-size:14px;white-space:nowrap}}
 @media(max-width:820px){.make article{grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:22px 0;align-items:center}
@@ -376,7 +386,7 @@ body.v-proj #proj-view,body.v-det #det-view{display:block}
 <nav id="nav">
   <a class="brand" href="#top"><svg aria-hidden="true" viewBox="1120 1280 2040 1630"><use href="#kp" fill="url(#gBrand)"/></svg><span class="chrome">kopecak</span></a>
   <div class="links" id="navlinks"><a href="#vyrobim">Co vyrobím</a><a href="#projekty" id="nav-work">Projekty</a><a href="#sochy" id="nav-sochy">Sochy</a><a href="#masky" id="nav-masky">Na míru</a><a href="#svetlo" id="nav-svetlo">Special</a><a href="#dilna">Dílna</a><a href="#omne">O mně</a><a href="#kontakt">Kontakt</a></div>
-  <a class="lang" href="#jazyk"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gBrand)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 12.01h18.4M12 2.5c5.2 5.6 5.2 13.4 0 19M12 2.5c-5.2 5.6-5.2 13.4 0 19"/></svg><b>EN</b></a>
+  <div data-jazyky></div>
   <a class="btn main" href="#kontakt">Napište mi</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i><i></i><i></i></button>
 </nav>
@@ -1380,6 +1390,6 @@ window.MoonSnap=()=>new Promise(res=>{const h=document.createElement('div');h.st
  const c=window.createMoonshot(h,{preserve:true,mini:true,yaw:-.45});c.ready.then(()=>{let n=0;const go=()=>{if(++n<5)return requestAnimationFrame(go);const u=c.cv.toDataURL('image/png');c.destroy();h.remove();res(u)};requestAnimationFrame(go)})});
 dispatchEvent(new Event('moonshot-ready'));
 </script>
-<script>{const n=document.getElementById('nav'),b=n.querySelector('.burger');const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});addEventListener('hashchange',()=>set(false))}</script>
+<script>{const n=document.getElementById('nav'),b=n.querySelector('.burger');const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});addEventListener('hashchange',()=>set(false));const l=n.querySelector('.lang');if(l){document.addEventListener('click',e=>{if(!l.contains(e.target))l.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&l.open){l.open=false;l.querySelector('summary').focus()}});l.addEventListener('toggle',()=>{if(l.open)set(false)})}}</script>
 </body>
 </html>
