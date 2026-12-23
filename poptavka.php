@@ -33,6 +33,7 @@ $email  = $clean('email');
 $zprava = mb_substr((string)($_POST['zprava'] ?? ''), 0, 20000);
 $kusu   = mb_substr($clean('kusu'), 0, 50);
 $termin = mb_substr($clean('termin'), 0, 50);
+$lang   = $clean('lang') === 'en' ? 'en' : 'cs';   // jazyk stránky, ze které poptávka přišla
 
 if ($jmeno === '' || $zprava === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'invalid', 422);
 if (empty($_POST['souhlas'])) out(false, 'gdpr', 422);
@@ -87,7 +88,7 @@ if (preg_match('~\b(casino|crypto|bitcoin|forex|viagra|cialis|backlinks?|seo (se
 // Odeslání
 $jmeno = str_replace("\n", ' ', $jmeno);
 $body = "Nová poptávka z kopecak.com\n\n"
-      . "Jméno: $jmeno\nE-mail: $email\nKusů: $kusu\nTermín: $termin\n\n"
+      . "Jméno: $jmeno\nE-mail: $email\nKusů: $kusu\nTermín: $termin\nJazyk webu: " . ($lang === 'en' ? 'angličtina' : 'čeština') . "\n\n"
       . "Zpráva:\n$zprava\n";
 
 $subject = '=?UTF-8?B?' . base64_encode("Poptávka z webu: $jmeno") . '?=';
@@ -118,10 +119,10 @@ if ($ok) {
     $th = "From: =?UTF-8?B?" . base64_encode('Marek Kopecký – kopecak') . "?= <" . FROM . ">\r\nReply-To: " . TO . "\r\nMIME-Version: 1.0\r\n"
         . "Auto-Submitted: auto-replied\r\nContent-Type: multipart/alternative; boundary=\"$bd\"";
     $tm = "--$bd\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-        . chunk_split(base64_encode(kcThanksText($first))) . "\r\n"
+        . chunk_split(base64_encode(kcThanksText($first, $lang))) . "\r\n"
         . "--$bd\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-        . chunk_split(base64_encode(kcThanksHtml($first))) . "\r\n--$bd--";
-    @mail($email, '=?UTF-8?B?' . base64_encode('Díky za poptávku – je na cestě do dílny') . '?=', $tm, $th, '-f' . FROM);
+        . chunk_split(base64_encode(kcThanksHtml($first, $lang))) . "\r\n--$bd--";
+    @mail($email, '=?UTF-8?B?' . base64_encode($lang === 'en' ? 'Thanks for your enquiry – it’s on its way to the workshop' : 'Díky za poptávku – je na cestě do dílny') . '?=', $tm, $th, '-f' . FROM);
 }
 
 out($ok, $ok ? '' : 'mail', $ok ? 200 : 500);
